@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Security & Protection Headers -->
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' 'unsafe-inline' data:; img-src 'self' data: logo.jpg; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="no-referrer">
+    <title>Secure the College Portal | Cybersecurity Learning Mission</title>
+    <style>
+        /* Modern CSS Variables & Styling System */
+        :root {
+            --bg-body: #0b0f19;
+            --bg-card: #111827;
+            --bg-card-alt: #192233;
+            --bg-hover: #1f2937;
+            --bg-input: #1f2937;
+            --border-color: #374151;
+
+            --text-primary: #f9fafb;
+            --text-muted: #9ca3af;
+            --text-dim: #6b7280;
+
+            --accent-blue: #3b82f6;
+            --accent-blue-glow: rgba(59, 130, 246, 0.35);
+            --accent-cyan: #06b6d4;
+
+            --status-green: #10b981;
+            --status-green-glow: rgba(16, 185, 129, 0.35);
+
+            --status-red: #ef4444;
+            --status-red-glow: rgba(239, 68, 68, 0.35);
+
+            --status-amber: #f59e0b;
+            --status-amber-glow: rgba(245, 158, 11, 0.35);
+
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+
+            --font-stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --transition-speed: 0.25s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-stack);
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            /* Anti-copy shield */
+        }
+
+        input {
+            user-select: text;
+            /* Allow typing in form inputs */
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.07) 0%, transparent 45%);
+        }
+
+        /* Container Layout */
+        .app-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Navigation & Live Dashboard */
+        header {
+            background: rgba(17, 24, 39, 0.88);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 16px 22px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 15px;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .brand-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .brand-title-main {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .brand-title-text {
+            font-size: clamp(0.95rem, 3.5vw, 1.25rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-logo-img {
+            height: 32px;
+            width: 32px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.45);
+            border: 1px solid rgba(139, 92, 246, 0.5);
+        }
+
+        .brand-badge {
+            background: linear-gradient(135deg, #8b5cf6, var(--accent-cyan));
+            color: white;
+            font-size: 0.72rem;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+
+        /* Cozmek Floating Watermark Badge */
+        .cozmek-watermark {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            background: rgba(17, 24, 39, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(139, 92, 246, 0.45);
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #d1d5db;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+            z-index: 9999;
+            user-select: none;
+            letter-spacing: 0.5px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            max-width: calc(100vw - 24px);
+        }
+
+        .cozmek-watermark:hover {
+            transform: translateY(-2px);
+            border-color: rgba(139, 92, 246, 0.8);
+        }
+
+        .cozmek-watermark-logo {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .cozmek-watermark-text {
+            background: linear-gradient(135deg, #c084fc, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .score-box {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(31, 41, 55, 0.75);
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .score-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .score-value {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--status-amber);
+            text-shadow: 0 0 10px var(--status-amber-glow);
+        }
+
+        /* Score Toast Animation */
+        .score-pop {
+            position: absolute;
+            right: 15px;
+            top: -24px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            animation: scoreFloat 1.2s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+            pointer-events: none;
+        }
+
+        .score-pop.plus {
+            color: var(--status-green);
+        }
+
+        .score-pop.minus {
+            color: var(--status-red);
+        }
+
+        @keyframes scoreFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(0);
+            }
+
+            30% {
+                opacity: 1;
+                transform: translateY(-10px);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-26px);
+            }
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .progress-track {
+            background: rgba(31, 41, 55, 0.8);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+            transition: width var(--transition-speed) ease;
+            box-shadow: 0 0 10px var(--accent-blue-glow);
+        }
+
+        /* CIA Status Indicators */
+        .cia-status-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .cia-mini-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            transition: border-color var(--transition-speed);
+        }
+
+        .cia-mini-card.protected {
+            border-color: rgba(16, 185, 129, 0.4);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .cia-mini-card.breached {
+            border-color: rgba(239, 68, 68, 0.4);
+            background: rgba(239, 68, 68, 0.08);
+        }
+
+        .cia-title {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cia-status-pill {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+
+        .status-ok {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--status-green);
+        }
+
+        .status-alert {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--status-red);
+        }
+
+        /* View Card Container */
+        .view-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            margin-bottom: 24px;
+            display: none;
+            animation: viewFade 0.35s ease-out;
+        }
+
+        .view-card.active {
+            display: block;
+        }
+
+        @keyframes viewFade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Typography & Layouts */
+        .mission-header-tag {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.12);
+            color: var(--accent-blue);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            line-height: 1.35;
+        }
+
+        h1 {
+            font-size: clamp(1.4rem, 5vw, 1.9rem);
+            font-weight: 800;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 4vw, 1.45rem);
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: clamp(1.05rem, 3.5vw, 1.2rem);
+            font-weight: 600;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        /* Threat Alert Box */
+        .alert-box {
+            background: rgba(239, 68, 68, 0.08);
+            border-left: 4px solid var(--status-red);
+            padding: 16px 20px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 20px 0;
+        }
+
+        .alert-title {
+            color: var(--status-red);
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .concept-card {
+            background: rgba(59, 130, 246, 0.06);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            margin: 20px 0;
+        }
+
+        .concept-title {
+            color: var(--accent-cyan);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .memory-phrase {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px dashed var(--status-amber);
+            color: var(--status-amber);
+            font-weight: 700;
+            text-align: center;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            margin-top: 12px;
+            font-size: 1.05rem;
+        }
+
+        /* Simulated Portal Boxes */
+        .simulated-portal {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .portal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        .user-greeting {
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .portal-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .portal-item-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .portal-item-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        /* Buttons & Touch Interactivity */
+        .action-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .btn {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 12px 22px;
+            min-height: 44px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            touch-action: manipulation;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+            border-color: var(--text-muted);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), #2563eb);
+            border-color: var(--accent-blue);
+            color: white;
+            box-shadow: 0 4px 14px var(--accent-blue-glow);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--status-green), #059669);
+            border-color: var(--status-green);
+            color: white;
+            box-shadow: 0 4px 14px var(--status-green-glow);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--status-red), #dc2626);
+            border-color: var(--status-red);
+            color: white;
+            box-shadow: 0 4px 14px var(--status-red-glow);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--status-amber), #d97706);
+            border-color: var(--status-amber);
+            color: white;
+            box-shadow: 0 4px 14px var(--status-amber-glow);
+        }
+
+        /* Result Banners */
+        .feedback-banner {
+            padding: 16px;
+            border-radius: var(--radius-md);
+            margin: 20px 0;
+            display: none;
+            animation: viewFade 0.3s ease;
+        }
+
+        .feedback-banner.show {
+            display: block;
+        }
+
+        .feedback-success {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid var(--status-green);
+            color: #6ee7b7;
+        }
+
+        .feedback-danger {
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid var(--status-red);
+            color: #fca5a5;
+        }
+
+        /* Data Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 16px 0;
+            border-radius: var(--radius-sm);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-body);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--bg-card-alt);
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 0.92rem;
+        }
+
+        .mark-highlight {
+            font-weight: 800;
+            color: var(--status-amber);
+        }
+
+        .mark-changed {
+            color: var(--status-red);
+            text-decoration: line-through;
+            margin-right: 6px;
+        }
+
+        .mark-new {
+            color: var(--status-red);
+            font-weight: 800;
+        }
+
+        /* Form Inputs */
+        .login-box {
+            max-width: 400px;
+            margin: 20px auto;
+            background: var(--bg-card-alt);
+            padding: 24px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 1rem;
+            touch-action: manipulation;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 2px var(--accent-blue-glow);
+        }
+
+        /* Role Access Matrix Tabs */
+        .role-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .role-tab {
+            flex: 1;
+            padding: 12px;
+            min-height: 44px;
+            background: var(--bg-hover);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            text-align: center;
+            font-weight: 700;
+            transition: all var(--transition-speed);
+            touch-action: manipulation;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .role-tab.active {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        .access-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .access-list li {
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .access-allow {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #6ee7b7;
+        }
+
+        .access-deny {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+        }
+
+        /* Comparison Grid */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin: 20px 0;
+        }
+
+        /* Quiz / Scenario Grid */
+        .quiz-option-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .quiz-btn {
+            background: var(--bg-hover);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 14px 18px;
+            min-height: 48px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            text-align: center;
+            touch-action: manipulation;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quiz-btn:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .quiz-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Final Results & Badges */
+        .result-star-row {
+            font-size: clamp(1.8rem, 8vw, 2.5rem);
+            margin: 16px 0;
+            color: var(--status-amber);
+            text-shadow: 0 0 16px var(--status-amber-glow);
+            text-align: center;
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .checklist-item {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 16px;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(55, 65, 81, 0.5);
+            margin-top: auto;
+        }
+
+        /* Responsive Mobile Breakpoints */
+        @media (max-width: 680px) {
+            .app-container {
+                padding: 10px;
+            }
+
+            header {
+                position: relative;
+                top: 0;
+                padding: 12px 14px;
+                margin-bottom: 16px;
+            }
+
+            .header-top {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .brand-title {
+                gap: 6px;
+                justify-content: space-between;
+            }
+
+            .brand-title-main {
+                gap: 6px;
+            }
+
+            .brand-logo-img {
+                width: 26px;
+                height: 26px;
+                border-radius: 6px;
+            }
+
+            .brand-badge {
+                font-size: 0.62rem;
+                padding: 2px 6px;
+            }
+
+            .cozmek-watermark {
+                bottom: 12px;
+                right: 12px;
+                padding: 5px 10px;
+                font-size: 0.72rem;
+                gap: 6px;
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+            }
+
+            .cozmek-watermark-logo {
+                width: 16px;
+                height: 16px;
+                border-radius: 3px;
+            }
+
+            .score-box {
+                width: 100%;
+                justify-content: space-between;
+                padding: 6px 12px;
+            }
+
+            .score-value {
+                font-size: 1.2rem;
+            }
+
+            .cia-status-bar {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+            }
+
+            .cia-mini-card {
+                padding: 6px 8px;
+                font-size: 0.72rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+
+            .cia-title {
+                font-size: 0.72rem;
+            }
+
+            .cia-status-pill {
+                font-size: 0.65rem;
+                padding: 1px 6px;
+            }
+
+            .view-card {
+                padding: 16px 14px;
+                border-radius: var(--radius-md);
+            }
+
+            .action-group {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                box-sizing: border-box;
+                justify-content: center;
+            }
+
+            .quiz-option-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .role-tabs {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .role-tab {
+                width: 100%;
+            }
+
+            .login-box {
+                padding: 16px;
+                max-width: 100%;
+            }
+
+            .portal-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .portal-item {
+                padding: 10px;
+            }
+
+            .portal-item-value {
+                font-size: 1rem;
+            }
+
+            .table-container {
+                margin: 10px 0;
+            }
+
+            th,
+            td {
+                padding: 8px 10px;
+                font-size: 0.8rem;
+                white-space: nowrap;
+            }
+
+            .checklist-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .portal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cia-status-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- GLOBAL HEADER & LIVE DASHBOARD -->
+        <header id="mainHeader">
+            <div class="header-top">
+                <div class="brand-title">
+                    <div class="brand-title-main">
+                        <img src="logo.jpg" alt="Cozmek Logo" class="brand-logo-img">
+                        <span class="brand-title-text">🛡️ ABC COLLEGE CYBER PORTAL</span>
+                    </div>
+                    <span class="brand-badge">COZMEK SECURE</span>
+                </div>
+
+                <div class="score-box">
+                    <span class="score-label">SECURITY SCORE</span>
+                    <span class="score-value" id="headerScoreDisplay">0</span>
+                    <div id="scorePopContainer"></div>
+                </div>
+            </div>
+
+            <!-- Progress Tracker -->
+            <div class="progress-section">
+                <div class="progress-labels">
+                    <span id="currentMissionLabel">Mission 0/6 — Getting Started</span>
+                    <span id="progressPercentLabel">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFillBar"></div>
+                </div>
+            </div>
+
+            <!-- CIA Triad Status Indicators -->
+            <div class="cia-status-bar">
+                <div class="cia-mini-card protected" id="cardConfidentiality">
+                    <span class="cia-title">🔐 CONFIDENTIALITY</span>
+                    <span class="cia-status-pill status-ok" id="statusConfidentiality">Protected</span>
+                </div>
+                <div class="cia-mini-card protected" id="cardIntegrity">
+                    <span class="cia-title">✏️ INTEGRITY</span>
+                    <span class="cia-status-pill status-ok" id="statusIntegrity">Protected</span>
+                </div>
+                <div class="cia-mini-card protected" id="cardAvailability">
+                    <span class="cia-title">🌐 AVAILABILITY</span>
+                    <span class="cia-status-pill status-ok" id="statusAvailability">Protected</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- VIEW 0: HERO & MISSION BRIEFING -->
+        <div class="view-card active" id="viewHero">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+                <img src="logo.jpg" alt="Cozmek"
+                    style="width:44px; height:44px; border-radius:10px; box-shadow:0 0 14px rgba(139,92,246,0.5); object-fit:cover;">
+                <div>
+                    <span class="mission-header-tag" style="margin-bottom:0;">COZMEK SECURITY LAB</span>
+                </div>
+            </div>
+            <h1>🎉 Congratulations, Security Team!</h1>
+            <p>You have been hired to protect ABC College's digital portal.</p>
+
+            <div class="concept-card">
+                <div class="concept-title">🛡️ YOUR MISSION</div>
+                <p>Your mission is to protect student information, exam results, and college services.</p>
+                <div class="memory-phrase">
+                    Experience real cybersecurity incidents and protect the college portal!
+                </div>
+            </div>
+
+            <div class="action-group">
+                <button class="btn btn-primary" data-action="start-mission">
+                    [ START MISSION ]
+                </button>
+            </div>
+        </div>
+
+        <!-- VIEW 1: MISSION 01 — CONFIDENTIALITY -->
+        <div class="view-card" id="viewMission1">
+            <span class="mission-header-tag">Mission 01 / 06</span>
+            <h2>🔐 Mission 01: Protect Private Information</h2>
+            <p><strong>Story:</strong> You are monitoring the student portal. A student named Rahul has logged into his
+                account.</p>
+
+            <!-- Student Dashboard -->
+            <div class="simulated-portal">
+                <div class="portal-header">
+                    <div class="user-greeting">
+                        <div class="user-avatar">R</div>
+                        Welcome, Rahul 👋
+                    </div>
+                    <span style="font-size:0.85rem; color: var(--text-muted);">Student ID: #ABC-4092</span>
+                </div>
+                <div class="portal-grid">
+                    <div class="portal-item">
+                        <span class="portal-item-label">💰 Bank Balance</span>
+                        <span class="portal-item-value">₹25,000</span>
+                    </div>
+                    <div class="portal-item">
+                        <span class="portal-item-label">📚 Exam Mark</span>
+                        <span class="portal-item-value">87 / 100</span>
+                    </div>
+                    <div class="portal-item">
+                        <span class="portal-item-label">📧 Private Messages</span>
+                        <span class="portal-item-value">3 New</span>
+                    </div>
+                    <div class="portal-item">
+                        <span class="portal-item-label">📝 Assignment</span>
+                        <span class="portal-item-value" style="color:var(--status-green);">Submitted</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Threat Alert -->
+            <div class="alert-box">
+                <div class="alert-title">🚨 SECURITY ALERT</div>
+                <p style="margin-bottom:0; color:var(--text-primary);">Someone is trying to view Rahul's private
+                    information.</p>
+            </div>
+
+            <p><strong>What action will your security team take?</strong></p>
+
+            <div class="action-group" id="m1ActionButtons">
+                <button class="btn btn-danger" data-action="m1-choice" data-val="false">
+                    🔴 Allow Access
+                </button>
+                <button class="btn btn-success" data-action="m1-choice" data-val="true">
+                    🟢 Block Access
+                </button>
+            </div>
+
+            <!-- Outcome Feedback -->
+            <div class="feedback-banner" id="m1Feedback"></div>
+
+            <!-- Learning Concept Card -->
+            <div class="concept-card" id="m1ConceptBox" style="display:none;">
+                <div class="concept-title">💡 What did you learn?</div>
+                <p><strong>Confidentiality = Who is allowed to SEE the information?</strong></p>
+                <p style="font-size:0.92rem; color:var(--text-muted);">Confidentiality prevents unauthorized people from
+                    viewing sensitive private data.</p>
+                <div class="action-group">
+                    <button class="btn btn-primary" data-action="go-mission" data-val="2">
+                        [ CONTINUE MISSION ]
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: MISSION 02 — INTEGRITY -->
+        <div class="view-card" id="viewMission2">
+            <span class="mission-header-tag">Mission 02 / 06</span>
+            <h2>✏️ Mission 02: Protect Exam Results</h2>
+            <p><strong>Story:</strong> The college exam system contains student marks.</p>
+
+            <!-- Exam Marks Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Subject</th>
+                            <th>Exam Mark</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Rahul</td>
+                            <td>Cybersecurity Fundamentals</td>
+                            <td id="rahulMarkCell"><span class="mark-highlight">87</span></td>
+                            <td>Verified</td>
+                        </tr>
+                        <tr>
+                            <td>Anu</td>
+                            <td>Database Systems</td>
+                            <td><span class="mark-highlight">92</span></td>
+                            <td>Verified</td>
+                        </tr>
+                        <tr>
+                            <td>Arun</td>
+                            <td>Computer Networks</td>
+                            <td><span class="mark-highlight">78</span></td>
+                            <td>Verified</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Threat Alert -->
+            <div class="alert-box">
+                <div class="alert-title">🚨 SECURITY ALERT</div>
+                <p style="margin-bottom:0; color:var(--text-primary);">Someone is trying to change Rahul's mark:
+                    <strong>87 → 17</strong></p>
+            </div>
+
+            <div class="action-group" id="m2ActionButtons">
+                <button class="btn btn-danger" data-action="m2-choice" data-val="false">
+                    🔴 Allow Change
+                </button>
+                <button class="btn btn-success" data-action="m2-choice" data-val="true">
+                    🟢 Block Change
+                </button>
+            </div>
+
+            <div class="feedback-banner" id="m2Feedback"></div>
+
+            <!-- Reflection Question -->
+            <div id="m2ReflectionBox" style="display:none; margin-top:20px;">
+                <h3>Can you still trust the information after someone changes it without permission?</h3>
+                <div class="action-group" id="m2QuestionButtons">
+                    <button class="btn btn-danger" data-action="m2-question" data-val="true">[ YES ]</button>
+                    <button class="btn btn-success" data-action="m2-question" data-val="false">[ NO ]</button>
+                </div>
+                <div class="feedback-banner" id="m2QuestionFeedback"></div>
+            </div>
+
+            <!-- Learning Concept Card -->
+            <div class="concept-card" id="m2ConceptBox" style="display:none;">
+                <div class="concept-title">💡 What did you learn?</div>
+                <p><strong>Integrity = Is the information still CORRECT and trustworthy?</strong></p>
+                <p style="font-size:0.92rem; color:var(--text-muted);">Integrity means keeping information accurate and
+                    preventing unauthorized changes.</p>
+                <div class="action-group">
+                    <button class="btn btn-primary" data-action="go-mission" data-val="3">
+                        [ CONTINUE MISSION ]
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: MISSION 03 — AVAILABILITY -->
+        <div class="view-card" id="viewMission3">
+            <span class="mission-header-tag">Mission 03 / 06</span>
+            <h2>🌐 Mission 03: Keep the College Portal Available</h2>
+            <p><strong>Story:</strong> Students are attempting to access the online exam portal to take their test.</p>
+
+            <div class="simulated-portal" id="m3PortalBox">
+                <div class="portal-header">
+                    <div class="user-greeting">COLLEGE EXAM PORTAL</div>
+                    <span class="cia-status-pill status-ok" id="examSystemStatusBadge">🟢 SYSTEM ONLINE</span>
+                </div>
+                <p id="examStatusText">The system is online. Students can take their exam.</p>
+                <button class="btn btn-primary" id="btnStartExam">
+                    [ START EXAM ]
+                </button>
+            </div>
+
+            <div class="alert-box">
+                <div class="alert-title">🚨 SECURITY ALERT</div>
+                <p style="margin-bottom:0; color:var(--text-primary);">An incident has affected the college exam portal.
+                </p>
+            </div>
+
+            <div class="action-group" id="m3SimulateBtnGroup">
+                <button class="btn btn-warning" data-action="m3-simulate">
+                    ⚡ SIMULATE ATTACK
+                </button>
+            </div>
+
+            <!-- Diagnosis Questions -->
+            <div id="m3DiagnosisBox" style="display:none; margin-top:20px;">
+                <div class="alert-box" style="background:rgba(245, 158, 11, 0.08); border-color:var(--status-amber);">
+                    <div class="alert-title" style="color:var(--status-amber);">🔍 SYSTEM DIAGNOSIS</div>
+
+                    <div style="margin-bottom:14px;">
+                        <p style="color:var(--text-primary); margin-bottom:4px;">1. Is someone necessarily reading the
+                            exam?</p>
+                        <button class="btn btn-primary" style="padding:6px 14px; font-size:0.85rem;"
+                            data-action="m3-question" data-q="1" data-val="false">No</button>
+                        <button class="btn btn-primary" style="padding:6px 14px; font-size:0.85rem;"
+                            data-action="m3-question" data-q="1" data-val="true">Yes</button>
+                        <span id="m3q1Feedback" style="margin-left:10px; font-weight:700;"></span>
+                    </div>
+
+                    <div style="margin-bottom:14px;">
+                        <p style="color:var(--text-primary); margin-bottom:4px;">2. Did someone necessarily change the
+                            exam?</p>
+                        <button class="btn btn-primary" style="padding:6px 14px; font-size:0.85rem;"
+                            data-action="m3-question" data-q="2" data-val="false">No</button>
+                        <button class="btn btn-primary" style="padding:6px 14px; font-size:0.85rem;"
+                            data-action="m3-question" data-q="2" data-val="true">Yes</button>
+                        <span id="m3q2Feedback" style="margin-left:10px; font-weight:700;"></span>
+                    </div>
+
+                    <div>
+                        <p style="color:var(--text-primary); margin-bottom:6px;">3. So what is the problem?</p>
+                        <div class="quiz-option-grid">
+                            <button class="quiz-btn" data-action="m3-question" data-q="3" data-val="privacy">Privacy
+                                Problem</button>
+                            <button class="quiz-btn" data-action="m3-question" data-q="3"
+                                data-val="availability">Availability Problem</button>
+                        </div>
+                        <span id="m3q3Feedback" style="display:block; margin-top:8px; font-weight:700;"></span>
+                    </div>
+                </div>
+
+                <div class="action-group" id="m3RestoreGroup" style="display:none;">
+                    <button class="btn btn-success" data-action="m3-restore">
+                        [ RESTORE SYSTEM ]
+                    </button>
+                </div>
+            </div>
+
+            <!-- Learning Concept Card -->
+            <div class="concept-card" id="m3ConceptBox" style="display:none;">
+                <div class="concept-title">💡 What did you learn?</div>
+                <p><strong>Availability = The system must be accessible when authorized users need it.</strong></p>
+                <div class="action-group">
+                    <button class="btn btn-primary" data-action="go-mission" data-val="4">
+                        [ CONTINUE MISSION ]
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 4: MISSION 04 — AUTHENTICATION & AUTHORIZATION -->
+        <div class="view-card" id="viewMission4">
+            <span class="mission-header-tag">Mission 04 / 06</span>
+            <h2>🔐 Mission 04: Control Access</h2>
+            <p><strong>Story:</strong> Control access to the college portal by verifying user identity and permissions.
+            </p>
+
+            <!-- Step 1: Simulated Login -->
+            <div id="m4Step1">
+                <h3>WHO ARE YOU?</h3>
+                <div class="login-box">
+                    <div class="form-group">
+                        <label>Username:</label>
+                        <input type="text" class="form-control" value="Teacher_Anu" id="m4Username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password:</label>
+                        <input type="password" class="form-control" value="••••••••••••" id="m4Password">
+                    </div>
+                    <button class="btn btn-primary" style="width:100%;" data-action="m4-login">
+                        [ LOGIN ]
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Authentication vs Authorization Explanation -->
+            <div id="m4Step2" style="display:none;">
+                <div class="feedback-banner show feedback-success">
+                    ✅ <strong>Authentication Successful!</strong><br>
+                    Teacher Anu proved her identity.
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-title">🔑 What is Authentication?</div>
+                    <p><strong>Authentication — proving who you are.</strong></p>
+                    <p style="font-size:0.9rem; color:var(--text-muted);">Examples: Password, PIN, Fingerprint, OTP</p>
+                </div>
+
+                <h3 style="margin-top:20px;">Welcome, Teacher Anu 👋</h3>
+
+                <div class="simulated-portal">
+                    <p style="font-weight:700; margin-bottom:8px;">You can:</p>
+                    <ul class="access-list" style="margin-bottom:14px;">
+                        <li class="access-allow">✅ View student marks</li>
+                        <li class="access-allow">✅ Edit student marks</li>
+                    </ul>
+                    <p style="font-weight:700; margin-bottom:8px;">You cannot:</p>
+                    <ul class="access-list">
+                        <li class="access-deny">❌ Delete student accounts</li>
+                    </ul>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-title">📋 What is Authorization?</div>
+                    <p><strong>Authorization — deciding what someone is allowed to do.</strong></p>
+                </div>
+
+                <!-- Comparison Card -->
+                <div class="comparison-grid">
+                    <div
+                        style="background:var(--bg-card-alt); padding:16px; border-radius:var(--radius-md); border:1px solid var(--accent-blue);">
+                        <h4 style="color:var(--accent-blue); margin-bottom:4px;">AUTHENTICATION</h4>
+                        <p style="font-size:1.1rem; font-weight:700; color:var(--text-primary); margin:0;">"WHO ARE
+                            YOU?"</p>
+                    </div>
+                    <div
+                        style="background:var(--bg-card-alt); padding:16px; border-radius:var(--radius-md); border:1px solid var(--accent-cyan);">
+                        <h4 style="color:var(--accent-cyan); margin-bottom:4px;">AUTHORIZATION</h4>
+                        <p style="font-size:1.1rem; font-weight:700; color:var(--text-primary); margin:0;">"WHAT ARE YOU
+                            ALLOWED TO DO?"</p>
+                    </div>
+                </div>
+
+                <div class="action-group">
+                    <button class="btn btn-primary" data-action="go-mission" data-val="5">
+                        [ CONTINUE MISSION ]
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 5: MISSION 05 — LEAST PRIVILEGE -->
+        <div class="view-card" id="viewMission5">
+            <span class="mission-header-tag">Mission 05 / 06</span>
+            <h2>🔑 Mission 05: Give Only the Access Needed</h2>
+            <p><strong>Story:</strong> You are configuring access for different college users.</p>
+
+            <p><strong>Select a user role to view permissions:</strong></p>
+            <div class="role-tabs">
+                <div class="role-tab active" id="tabStudent" data-action="role-select" data-val="student">👨🎓 Student
+                </div>
+                <div class="role-tab" id="tabTeacher" data-action="role-select" data-val="teacher">👩🏫 Teacher</div>
+                <div class="role-tab" id="tabAdmin" data-action="role-select" data-val="admin">👨💼 Administrator</div>
+            </div>
+
+            <!-- Dynamic Role Permission Display -->
+            <div class="simulated-portal" id="roleAccessContent"></div>
+
+            <div class="concept-card">
+                <div class="concept-title">💡 What is Least Privilege?</div>
+                <p><strong>Least Privilege — giving a person only the access they actually need.</strong></p>
+                <div class="memory-phrase">
+                    "Only the access you need. Nothing extra."
+                </div>
+            </div>
+
+            <div class="action-group">
+                <button class="btn btn-primary" data-action="go-mission" data-val="6">
+                    [ CONTINUE MISSION ]
+                </button>
+            </div>
+        </div>
+
+        <!-- VIEW 6: MISSION 06 — ACCOUNTABILITY -->
+        <div class="view-card" id="viewMission6">
+            <span class="mission-header-tag">Mission 06 / 06</span>
+            <h2>📋 Mission 06: Find Who Did It</h2>
+            <p><strong>Story:</strong> Inspect the security activity log to track an unauthorized change.</p>
+
+            <!-- Activity Log Table -->
+            <div class="simulated-portal">
+                <div class="portal-header">
+                    <div class="user-greeting">📋 SECURITY ACTIVITY LOG</div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Activity Log Record</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>10:32 AM</td>
+                                <td>Rahul logged in</td>
+                            </tr>
+                            <tr>
+                                <td>10:35 AM</td>
+                                <td>Rahul viewed marks</td>
+                            </tr>
+                            <tr style="background:rgba(245, 158, 11, 0.12);">
+                                <td>10:38 AM</td>
+                                <td>Teacher Anu changed marks</td>
+                            </tr>
+                            <tr>
+                                <td>10:41 AM</td>
+                                <td>Admin logged out</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <p><strong>A student's mark suddenly changed. Can we find out who changed it?</strong></p>
+
+            <div class="action-group" id="m6Buttons">
+                <button class="btn btn-success" data-action="m6-choice" data-val="true">[ YES ]</button>
+                <button class="btn btn-danger" data-action="m6-choice" data-val="false">[ NO ]</button>
+            </div>
+
+            <div class="feedback-banner" id="m6Feedback"></div>
+
+            <div class="concept-card" id="m6ConceptBox" style="display:none;">
+                <div class="concept-title">💡 What did you learn?</div>
+                <p><strong>Accountability — being able to identify who performed an action.</strong></p>
+                <p style="font-size:0.9rem; color:var(--text-muted);">Individual accounts and activity records allow
+                    systems to trace actions back to specific people.</p>
+                <div class="action-group">
+                    <button class="btn btn-primary" data-action="go-simulator">
+                        [ PROCEED TO ATTACK SIMULATOR ]
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 7: CIA ATTACK SIMULATOR -->
+        <div class="view-card" id="viewAttackSimulator">
+            <span class="mission-header-tag"
+                style="background:rgba(239,68,68,0.18); color:var(--status-red); border-color:var(--status-red);">PRACTICE
+                ARENA</span>
+            <h2>🚨 CIA ATTACK SIMULATOR</h2>
+            <p>Analyze each incoming incident and select which CIA principle is affected! (9 Incidents Total)</p>
+
+            <div id="simulatorContainer"></div>
+
+            <div class="action-group" id="simNextGroup" style="display:none; margin-top:20px;">
+                <button class="btn btn-primary" data-action="go-final">
+                    [ PROCEED TO FINAL CHALLENGE ]
+                </button>
+            </div>
+        </div>
+
+        <!-- VIEW 8: FINAL CIA CHALLENGE -->
+        <div class="view-card" id="viewFinalChallenge">
+            <span class="mission-header-tag"
+                style="background:rgba(245,158,11,0.18); color:var(--status-amber); border-color:var(--status-amber);">FINAL
+                TEST</span>
+            <h2>🏆 FINAL MISSION: Protect ABC College</h2>
+            <p>Your final mission is to protect the college examination system.</p>
+
+            <div id="finalScenarioContainer"></div>
+
+            <div class="action-group" id="finalSubmitGroup" style="display:none; margin-top:20px;">
+                <button class="btn btn-success" style="font-size:1.05rem; padding:14px 28px;"
+                    data-action="final-results">
+                    [ SEE FINAL RESULTS ]
+                </button>
+            </div>
+        </div>
+
+        <!-- VIEW 9: FINAL RESULTS -->
+        <div class="view-card" id="viewFinalResults">
+            <span class="mission-header-tag">EVALUATION COMPLETE</span>
+            <h2>🏆 SECURITY TEAM RESULTS</h2>
+
+            <div class="result-star-row" id="resultStars">⭐⭐⭐⭐⭐</div>
+
+            <div class="score-box" style="justify-content:center; padding:16px; margin:20px 0;">
+                <span style="font-size:1.15rem;">Security Score:</span>
+                <span class="score-value" id="finalScoreVal" style="font-size:2.2rem;">0</span>
+            </div>
+
+            <h3 style="margin-top:20px;">CIA & Security Knowledge Matrix:</h3>
+            <div class="checklist-grid">
+                <div class="checklist-item">CONFIDENTIALITY <span
+                        style="margin-left:auto; color:var(--status-green);">✅</span></div>
+                <div class="checklist-item">INTEGRITY <span
+                        style="margin-left:auto; color:var(--status-green);">✅</span></div>
+                <div class="checklist-item">AVAILABILITY <span
+                        style="margin-left:auto; color:var(--status-green);">✅</span></div>
+                <div class="checklist-item">AUTHENTICATION <span
+                        style="margin-left:auto; color:var(--status-green);">✅</span></div>
+                <div class="checklist-item">AUTHORIZATION <span
+                        style="margin-left:auto; color:var(--status-green);">✅</span></div>
+                <div class="checklist-item">LEAST PRIVILEGE <span
+                        style="margin-left:auto; color:var(--status-green);">✅</span></div>
+                <div class="checklist-item">ACCOUNTABILITY <span
+                        style="margin-left:auto; color:var(--status-green);">✅</span></div>
+            </div>
+
+            <div class="concept-card">
+                <div class="concept-title" id="resultFeedbackTitle">Excellent Security Team!</div>
+                <p id="resultFeedbackMessage">You successfully defended ABC College's digital portal!</p>
+            </div>
+
+            <div class="action-group">
+                <button class="btn btn-warning" data-action="restart-game">
+                    🔄 RESTART MISSION
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        ABC College Cybersecurity Interactive Lab • Powered by <strong>Cozmek</strong>
+    </footer>
+
+    <!-- Cozmek Floating Watermark Badge -->
+    <div class="cozmek-watermark">
+        <img src="logo.jpg" alt="Cozmek Logo" class="cozmek-watermark-logo">
+        <span>Powered by <span class="cozmek-watermark-text">COZMEK</span></span>
+    </div>
+
+    <!-- Hardened Application Closure Logic -->
+    <script>
+        (function () {
+            "use strict";
+
+            // Anti-DevTools & Anti-Inspection Shields
+            document.addEventListener('contextmenu', function (e) {
+                e.preventDefault();
+                return false;
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'F12' ||
+                    (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) ||
+                    (e.ctrlKey && (e.key === 'u' || e.key === 'U')) ||
+                    (e.metaKey && e.altKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) ||
+                    (e.metaKey && (e.key === 'u' || e.key === 'U'))) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+            }, true);
+
+            // Anti-Debugging Trap
+            (function antiDebugLoop() {
+                function check() {
+                    const start = performance.now();
+                    (function () { }).constructor("debugger")();
+                    if (performance.now() - start > 100) {
+                        console.clear();
+                    }
+                }
+                setInterval(check, 1000);
+            })();
+
+            // Base64 Data Decryption Helper
+            const _d = function (encoded) {
+                try { return atob(encoded); } catch (e) { return encoded; }
+            };
+
+            // Obfuscated Encrypted Keys
+            const KEY_CONF = _d('Q09ORklERU5USUFMSVRZ'); // CONFIDENTIALITY
+            const KEY_INTEG = _d('SU5URUdSSVRZ');        // INTEGRITY
+            const KEY_AVAIL = _d('QVZBSUxBQklMSVRZ');       // AVAILABILITY
+            const KEY_AUTH = _d('QXV0aGVudGljYXRpb24=');  // Authentication
+            const KEY_AUTHZ = _d('QXV0aG9yaXphdGlvbg==');  // Authorization
+            const KEY_LP = _d('TGVhc3QgUHJpdmlsZWdl');     // Least Privilege
+            const KEY_ACCT = _d('QWNjb3VudGFiaWxpdHk=');   // Accountability
+
+            // Private Encapsulated Game State
+            let state = {
+                score: 0,
+                currentMission: 0,
+                totalMissions: 6,
+                confidentialityOk: true,
+                integrityOk: true,
+                availabilityOk: true,
+                simulatorCompleted: new Array(9).fill(false),
+                finalAnswers: {}
+            };
+
+            // Audio Synthesizer
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            function playTone(freq, type, duration) {
+                try {
+                    if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = type;
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + duration);
+                } catch (e) { }
+            }
+
+            function playSuccessSound() {
+                playTone(523.25, 'sine', 0.15);
+                setTimeout(() => playTone(659.25, 'sine', 0.25), 100);
+            }
+
+            function playErrorSound() {
+                playTone(220, 'sawtooth', 0.2);
+                setTimeout(() => playTone(180, 'sawtooth', 0.3), 150);
+            }
+
+            // Score Updates
+            function updateScore(delta) {
+                state.score = Math.max(0, state.score + delta);
+                document.getElementById('headerScoreDisplay').innerText = state.score;
+
+                const pop = document.createElement('div');
+                pop.className = `score-pop ${delta >= 0 ? 'plus' : 'minus'}`;
+                pop.innerText = delta >= 0 ? `+${delta}` : `${delta}`;
+                const container = document.getElementById('scorePopContainer');
+                container.appendChild(pop);
+                setTimeout(() => pop.remove(), 1200);
+
+                if (delta >= 0) { playSuccessSound(); } else { playErrorSound(); }
+            }
+
+            // Router
+            function showView(viewId) {
+                document.querySelectorAll('.view-card').forEach(card => card.classList.remove('active'));
+                const target = document.getElementById(viewId);
+                if (target) { target.classList.add('active'); }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function updateProgressBar(missionNum, labelText) {
+                state.currentMission = missionNum;
+                const pct = Math.round((missionNum / 6) * 100);
+                document.getElementById('progressFillBar').style.width = `${pct}%`;
+                document.getElementById('progressPercentLabel').innerText = `${pct}%`;
+                document.getElementById('currentMissionLabel').innerText = labelText;
+            }
+
+            function updateCiaStatusUI() {
+                const cardC = document.getElementById('cardConfidentiality');
+                const cardI = document.getElementById('cardIntegrity');
+                const cardA = document.getElementById('cardAvailability');
+
+                const statusC = document.getElementById('statusConfidentiality');
+                const statusI = document.getElementById('statusIntegrity');
+                const statusA = document.getElementById('statusAvailability');
+
+                if (state.confidentialityOk) {
+                    cardC.className = "cia-mini-card protected";
+                    statusC.className = "cia-status-pill status-ok";
+                    statusC.innerText = "Protected";
+                } else {
+                    cardC.className = "cia-mini-card breached";
+                    statusC.className = "cia-status-pill status-alert";
+                    statusC.innerText = "Breached";
+                }
+
+                if (state.integrityOk) {
+                    cardI.className = "cia-mini-card protected";
+                    statusI.className = "cia-status-pill status-ok";
+                    statusI.innerText = "Protected";
+                } else {
+                    cardI.className = "cia-mini-card breached";
+                    statusI.className = "cia-status-pill status-alert";
+                    statusI.innerText = "Breached";
+                }
+
+                if (state.availabilityOk) {
+                    cardA.className = "cia-mini-card protected";
+                    statusA.className = "cia-status-pill status-ok";
+                    statusA.innerText = "Protected";
+                } else {
+                    cardA.className = "cia-mini-card breached";
+                    statusA.className = "cia-status-pill status-alert";
+                    statusA.innerText = "Offline";
+                }
+            }
+
+            function startMissionSequence() {
+                goToMission(1);
+            }
+
+            function goToMission(missionNum) {
+                switch (missionNum) {
+                    case 1:
+                        updateProgressBar(1, "Mission 1/6 — Confidentiality");
+                        showView('viewMission1');
+                        break;
+                    case 2:
+                        updateProgressBar(2, "Mission 2/6 — Integrity");
+                        showView('viewMission2');
+                        break;
+                    case 3:
+                        updateProgressBar(3, "Mission 3/6 — Availability");
+                        showView('viewMission3');
+                        break;
+                    case 4:
+                        updateProgressBar(4, "Mission 4/6 — Access Control");
+                        showView('viewMission4');
+                        break;
+                    case 5:
+                        updateProgressBar(5, "Mission 5/6 — Least Privilege");
+                        selectRole('student');
+                        showView('viewMission5');
+                        break;
+                    case 6:
+                        updateProgressBar(6, "Mission 6/6 — Accountability");
+                        showView('viewMission6');
+                        break;
+                }
+            }
+
+            // Mission Handlers
+            function handleMission1Choice(isBlock) {
+                const feedback = document.getElementById('m1Feedback');
+                feedback.classList.add('show');
+
+                if (isBlock) {
+                    state.confidentialityOk = true;
+                    updateCiaStatusUI();
+                    updateScore(10);
+                    feedback.className = "feedback-banner show feedback-success";
+                    feedback.innerHTML = "✅ <strong>CONFIDENTIALITY PROTECTED!</strong><br>You successfully prevented an unauthorized person from seeing private information.";
+                } else {
+                    state.confidentialityOk = false;
+                    updateCiaStatusUI();
+                    updateScore(-5);
+                    feedback.className = "feedback-banner show feedback-danger";
+                    feedback.innerHTML = "❌ <strong>SECURITY BREACH!</strong><br>An unauthorized person can now see private information.<br><br>💡 <strong>Correct Choice: 🟢 Block Access</strong> — " + KEY_CONF + " means preventing unauthorized people from seeing information.";
+                }
+
+                document.querySelectorAll('#m1ActionButtons button').forEach(b => b.disabled = true);
+                document.getElementById('m1ConceptBox').style.display = "block";
+            }
+
+            function handleMission2Choice(isBlock) {
+                const feedback = document.getElementById('m2Feedback');
+                feedback.classList.add('show');
+
+                if (isBlock) {
+                    state.integrityOk = true;
+                    updateCiaStatusUI();
+                    updateScore(10);
+                    feedback.className = "feedback-banner show feedback-success";
+                    feedback.innerHTML = "🛡️ <strong>INTEGRITY PROTECTED!</strong><br>" + KEY_INTEG + " means keeping information accurate and preventing unauthorized changes.";
+                } else {
+                    state.integrityOk = false;
+                    updateCiaStatusUI();
+                    updateScore(-5);
+                    feedback.className = "feedback-banner show feedback-danger";
+                    feedback.innerHTML = "❌ <strong>INTEGRITY BREACH!</strong><br>Rahul's mark has been changed without authorization.<br><br>💡 <strong>Correct Choice: 🟢 Block Change</strong> — " + KEY_INTEG + " means keeping information accurate and preventing unauthorized changes.";
+
+                    document.getElementById('rahulMarkCell').innerHTML = `<span class="mark-changed">87</span> <span class="mark-new">17</span>`;
+                }
+
+                document.querySelectorAll('#m2ActionButtons button').forEach(b => b.disabled = true);
+                document.getElementById('m2ReflectionBox').style.display = "block";
+            }
+
+            function handleMission2Question(saidYes) {
+                const feedback = document.getElementById('m2QuestionFeedback');
+                feedback.classList.add('show');
+
+                if (!saidYes) {
+                    feedback.className = "feedback-banner show feedback-success";
+                    feedback.innerHTML = "🎯 <strong>Correct!</strong> Exactly. When information is changed without permission, it cannot be trusted.";
+                } else {
+                    feedback.className = "feedback-banner show feedback-danger";
+                    feedback.innerHTML = "❌ <strong>INCORRECT.</strong><br>💡 <strong>Correct Answer: [ NO ]</strong> — If someone changes information without permission, you can no longer trust that it is correct.";
+                }
+
+                document.querySelectorAll('#m2QuestionButtons button').forEach(b => b.disabled = true);
+                document.getElementById('m2ConceptBox').style.display = "block";
+            }
+
+            function handleSimulateAttack() {
+                state.availabilityOk = false;
+                updateCiaStatusUI();
+
+                document.getElementById('examSystemStatusBadge').className = "cia-status-pill status-alert";
+                document.getElementById('examSystemStatusBadge').innerText = "🔴 SYSTEM OFFLINE";
+                document.getElementById('examStatusText').innerText = "The exam portal is currently unavailable.";
+                document.getElementById('btnStartExam').disabled = true;
+
+                document.getElementById('m3SimulateBtnGroup').style.display = "none";
+                document.getElementById('m3DiagnosisBox').style.display = "block";
+            }
+
+            function answerM3Question(qNum, val) {
+                if (qNum === 1) {
+                    const el = document.getElementById('m3q1Feedback');
+                    if (!val) {
+                        el.style.color = "var(--status-green)";
+                        el.innerText = "✓ Correct! Nobody is necessarily reading the exam.";
+                    } else {
+                        el.style.color = "var(--status-red)";
+                        el.innerText = "❌ Incorrect. 💡 Correct Answer: No — The system is offline, but nobody is secretly reading data.";
+                    }
+                } else if (qNum === 2) {
+                    const el = document.getElementById('m3q2Feedback');
+                    if (!val) {
+                        el.style.color = "var(--status-green)";
+                        el.innerText = "✓ Correct! Nobody necessarily changed the exam.";
+                    } else {
+                        el.style.color = "var(--status-red)";
+                        el.innerText = "❌ Incorrect. 💡 Correct Answer: No — Nobody tampered with the marks or content.";
+                    }
+                } else if (qNum === 3) {
+                    const el = document.getElementById('m3q3Feedback');
+                    if (val === 'availability') {
+                        el.style.color = "var(--status-green)";
+                        el.innerText = "🎯 Correct! The problem is " + KEY_AVAIL + " — authorized users cannot access the portal!";
+                        document.getElementById('m3RestoreGroup').style.display = "block";
+                    } else {
+                        el.style.color = "var(--status-red)";
+                        el.innerText = "❌ Incorrect. 💡 Correct Answer: Availability Problem — The system must be accessible when authorized users need it.";
+                    }
+                }
+            }
+
+            function handleRestoreSystem() {
+                state.availabilityOk = true;
+                updateCiaStatusUI();
+                updateScore(10);
+
+                document.getElementById('examSystemStatusBadge').className = "cia-status-pill status-ok";
+                document.getElementById('examSystemStatusBadge').innerText = "🟢 SYSTEM ONLINE";
+                document.getElementById('examStatusText').innerText = "Availability restored!";
+                document.getElementById('btnStartExam').disabled = false;
+
+                document.getElementById('m3RestoreGroup').style.display = "none";
+                document.getElementById('m3ConceptBox').style.display = "block";
+            }
+
+            function handleM4Login() {
+                document.getElementById('m4Step1').style.display = "none";
+                document.getElementById('m4Step2').style.display = "block";
+            }
+
+            const roleData = {
+                student: {
+                    title: "STUDENT ACCESS",
+                    allows: ["View own marks", "Submit assignments"],
+                    denies: ["Change marks", "View other students' marks", "Manage accounts"]
+                },
+                teacher: {
+                    title: "TEACHER ACCESS",
+                    allows: ["View student marks", "Enter marks", "Manage assignments"],
+                    denies: ["Manage administrator accounts"]
+                },
+                admin: {
+                    title: "ADMINISTRATOR ACCESS",
+                    allows: ["Manage users", "Manage permissions", "Manage college systems"],
+                    denies: []
+                }
+            };
+
+            function selectRole(roleKey) {
+                document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+                if (roleKey === 'student') document.getElementById('tabStudent').classList.add('active');
+                if (roleKey === 'teacher') document.getElementById('tabTeacher').classList.add('active');
+                if (roleKey === 'admin') document.getElementById('tabAdmin').classList.add('active');
+
+                const data = roleData[roleKey];
+                let html = `<div class="portal-header"><div class="user-greeting">${data.title}</div></div>`;
+                html += `<ul class="access-list">`;
+                data.allows.forEach(item => {
+                    html += `<li class="access-allow">✅ ${item}</li>`;
+                });
+                data.denies.forEach(item => {
+                    html += `<li class="access-deny">❌ ${item}</li>`;
+                });
+                html += `</ul>`;
+                document.getElementById('roleAccessContent').innerHTML = html;
+            }
+
+            function handleMission6Choice(isYes) {
+                const feedback = document.getElementById('m6Feedback');
+                feedback.classList.add('show');
+
+                if (isYes) {
+                    updateScore(10);
+                    feedback.className = "feedback-banner show feedback-success";
+                    feedback.innerHTML = "🎯 <strong>CORRECT!</strong><br>" + KEY_ACCT + " means being able to identify who performed an action. The log shows Teacher Anu changed the mark at 10:38 AM.";
+                } else {
+                    updateScore(-5);
+                    feedback.className = "feedback-banner show feedback-danger";
+                    feedback.innerHTML = "❌ <strong>INCORRECT.</strong><br>💡 <strong>Correct Answer: [ YES ]</strong> — " + KEY_ACCT + " means being able to identify who performed an action. The record shows Teacher Anu changed the mark.";
+                }
+
+                document.querySelectorAll('#m6Buttons button').forEach(b => b.disabled = true);
+                document.getElementById('m6ConceptBox').style.display = "block";
+            }
+
+            // CIA Attack Simulator
+            const simulatorIncidents = [
+                {
+                    id: 1,
+                    title: "Incident 1: 👁️ Someone reads private data",
+                    text: "An unauthorized person reads private student information over the network.",
+                    correctChoice: 'C',
+                    correctChoiceName: KEY_CONF,
+                    explanation: "Correct! Someone reads private data affects Confidentiality."
+                },
+                {
+                    id: 2,
+                    title: "Incident 2: ✏️ Someone changes exam marks",
+                    text: "A user modifies student exam marks without authorization.",
+                    correctChoice: 'I',
+                    correctChoiceName: KEY_INTEG,
+                    explanation: "Correct! Someone changes exam marks affects Integrity."
+                },
+                {
+                    id: 3,
+                    title: "Incident 3: 🔴 Website stops working",
+                    text: "The college website crashes and stops working for users.",
+                    correctChoice: 'A',
+                    correctChoiceName: KEY_AVAIL,
+                    explanation: "Correct! Website stops working affects Availability."
+                },
+                {
+                    id: 4,
+                    title: "Incident 4: 🔑 Passwords exposed online",
+                    text: "A database breach exposes student passwords to unauthorized people.",
+                    correctChoice: 'C',
+                    correctChoiceName: KEY_CONF,
+                    explanation: "Correct! Exposing private credentials affects Confidentiality."
+                },
+                {
+                    id: 5,
+                    title: "Incident 5: 🦠 Files locked by ransomware",
+                    text: "Exam files are encrypted so teachers cannot access them.",
+                    correctChoice: 'A',
+                    correctChoiceName: KEY_AVAIL,
+                    explanation: "Correct! Preventing access to files affects Availability."
+                },
+                {
+                    id: 6,
+                    title: "Incident 6: 📝 Attendance changed to present",
+                    text: "A student illegally alters their attendance record from absent to present.",
+                    correctChoice: 'I',
+                    correctChoiceName: KEY_INTEG,
+                    explanation: "Correct! Modifying records affects Integrity."
+                },
+                {
+                    id: 7,
+                    title: "Incident 7: ⚡ Server room power outage",
+                    text: "A power failure shuts down the college exam server during test hours.",
+                    correctChoice: 'A',
+                    correctChoiceName: KEY_AVAIL,
+                    explanation: "Correct! Server downtime affects Availability."
+                },
+                {
+                    id: 8,
+                    title: "Incident 8: 🕵️ Private messages intercepted",
+                    text: "An attacker intercepts and reads private student messages.",
+                    correctChoice: 'C',
+                    correctChoiceName: KEY_CONF,
+                    explanation: "Correct! Intercepting private messages affects Confidentiality."
+                },
+                {
+                    id: 9,
+                    title: "Incident 9: 💳 Scholarship amount modified",
+                    text: "Someone changes a scholarship figure from ₹5,000 to ₹50,000.",
+                    correctChoice: 'I',
+                    correctChoiceName: KEY_INTEG,
+                    explanation: "Correct! Altering financial figures affects Integrity."
+                }
+            ];
+
+            function goToAttackSimulator() {
+                updateProgressBar(6, "Practice Arena — CIA Attack Simulator");
+                showView('viewAttackSimulator');
+                renderSimulatorIncidents();
+            }
+
+            function renderSimulatorIncidents() {
+                const container = document.getElementById('simulatorContainer');
+                let html = '';
+
+                simulatorIncidents.forEach(inc => {
+                    html += `
+                    <div class="simulated-portal" style="margin-bottom:16px;">
+                        <h4>${inc.title}</h4>
+                        <p style="font-size:0.95rem; margin-bottom:10px;">${inc.text}</p>
+                        <p style="font-weight:700; color:var(--text-primary); margin-bottom:8px;">Which CIA principle is affected?</p>
+                        <div class="quiz-option-grid" id="simGroup${inc.id}">
+                            <button class="quiz-btn" data-action="sim-answer" data-id="${inc.id}" data-val="C">CONFIDENTIALITY</button>
+                            <button class="quiz-btn" data-action="sim-answer" data-id="${inc.id}" data-val="I">INTEGRITY</button>
+                            <button class="quiz-btn" data-action="sim-answer" data-id="${inc.id}" data-val="A">AVAILABILITY</button>
+                        </div>
+                        <div class="feedback-banner" id="simFeedback${inc.id}"></div>
+                    </div>`;
+                });
+
+                container.innerHTML = html;
+            }
+
+            function answerSimulator(incidentId, userChoice) {
+                const inc = simulatorIncidents.find(i => i.id === incidentId);
+                const feedback = document.getElementById(`simFeedback${incidentId}`);
+                const btnGroup = document.querySelectorAll(`#simGroup${incidentId} button`);
+
+                feedback.classList.add('show');
+
+                if (userChoice === inc.correctChoice) {
+                    if (!state.simulatorCompleted[incidentId - 1]) {
+                        updateScore(10);
+                        state.simulatorCompleted[incidentId - 1] = true;
+                    }
+                    feedback.className = "feedback-banner show feedback-success";
+                    feedback.innerHTML = `🎯 <strong>Correct!</strong> ${inc.explanation}`;
+                } else {
+                    updateScore(-5);
+                    feedback.className = "feedback-banner show feedback-danger";
+                    feedback.innerHTML = `❌ <strong>INCORRECT.</strong><br>💡 <strong>Correct Answer: ${inc.correctChoiceName}</strong> — ${inc.explanation}`;
+                }
+
+                btnGroup.forEach(btn => {
+                    btn.disabled = true;
+                    if (btn.innerText.trim() === inc.correctChoiceName) {
+                        btn.style.border = '2px solid var(--status-green)';
+                        btn.style.background = 'rgba(16, 185, 129, 0.2)';
+                        btn.style.color = '#6ee7b7';
+                    }
+                });
+
+                if (state.simulatorCompleted.filter(Boolean).length === simulatorIncidents.length) {
+                    document.getElementById('simNextGroup').style.display = "block";
+                }
+            }
+
+            // Final Challenge Scenarios
+            const finalScenarios = [
+                {
+                    id: 1,
+                    title: "Scenario 1: Private Exam Information",
+                    text: "Someone accesses another student's private exam information.",
+                    question: "Which security principle is affected?",
+                    options: [
+                        { label: KEY_CONF, correct: true },
+                        { label: KEY_INTEG, correct: false },
+                        { label: KEY_AVAIL, correct: false }
+                    ],
+                    explanation: "Confidentiality prevents unauthorized people from seeing private information."
+                },
+                {
+                    id: 2,
+                    title: "Scenario 2: Exam Mark Changed",
+                    text: "Someone changes a student's exam mark from 90 to 20.",
+                    question: "Which security principle is affected?",
+                    options: [
+                        { label: KEY_CONF, correct: false },
+                        { label: KEY_INTEG, correct: true },
+                        { label: KEY_AVAIL, correct: false }
+                    ],
+                    explanation: "Integrity means keeping information accurate and preventing unauthorized changes."
+                },
+                {
+                    id: 3,
+                    title: "Scenario 3: Website Outage",
+                    text: "The exam website stops working during the examination.",
+                    question: "Which security principle is affected?",
+                    options: [
+                        { label: KEY_CONF, correct: false },
+                        { label: KEY_INTEG, correct: false },
+                        { label: KEY_AVAIL, correct: true }
+                    ],
+                    explanation: "Availability means keeping systems accessible when authorized users need them."
+                },
+                {
+                    id: 4,
+                    title: "Scenario 4: Editing Student Marks",
+                    text: "A student tries to edit another student's marks.",
+                    question: "Which principle helps decide whether the student is allowed to do that?",
+                    options: [
+                        { label: KEY_AUTH, correct: false },
+                        { label: KEY_AUTHZ, correct: true },
+                        { label: KEY_AVAIL, correct: false }
+                    ],
+                    explanation: "Authorization means deciding what someone is allowed to do."
+                },
+                {
+                    id: 5,
+                    title: "Scenario 5: Restricting Student Access",
+                    text: "A student account is given only access to view their own marks.",
+                    question: "Which security principle is being used?",
+                    options: [
+                        { label: KEY_LP, correct: true },
+                        { label: KEY_AVAIL, correct: false },
+                        { label: KEY_INTEG, correct: false }
+                    ],
+                    explanation: "Least Privilege means giving a person only the access they actually need."
+                },
+                {
+                    id: 6,
+                    title: "Scenario 6: Recording User Actions",
+                    text: "The system records which teacher changed a student's mark.",
+                    question: "Which security principle is being used?",
+                    options: [
+                        { label: KEY_LP, correct: false },
+                        { label: KEY_ACCT, correct: true },
+                        { label: KEY_CONF, correct: false }
+                    ],
+                    explanation: "Accountability means being able to identify who performed an action."
+                }
+            ];
+
+            function goToFinalChallenge() {
+                updateProgressBar(6, "Grand Final — ABC College Defense");
+                showView('viewFinalChallenge');
+                renderFinalScenarios();
+            }
+
+            function renderFinalScenarios() {
+                const container = document.getElementById('finalScenarioContainer');
+                let html = '';
+
+                finalScenarios.forEach((sc) => {
+                    html += `
+                    <div class="simulated-portal" style="margin-bottom:16px;">
+                        <h4>${sc.title}</h4>
+                        <p style="font-size:0.95rem; margin-bottom:6px;">"${sc.text}"</p>
+                        <p style="font-weight:700; color:var(--text-primary); margin-bottom:10px;">${sc.question}</p>
+                        <div class="quiz-option-grid" id="finalGroup_${sc.id}">
+                            ${sc.options.map((opt, oIdx) => `
+                                <button class="quiz-btn" data-action="final-answer" data-id="${sc.id}" data-val="${oIdx}">${opt.label}</button>
+                            `).join('')}
+                        </div>
+                        <div class="feedback-banner" id="finalFeedback_${sc.id}"></div>
+                    </div>`;
+                });
+
+                container.innerHTML = html;
+            }
+
+            function answerFinalScenario(scId, optIndex) {
+                const sc = finalScenarios.find(s => s.id === scId);
+                const selectedOpt = sc.options[optIndex];
+                const correctOpt = sc.options.find(o => o.correct);
+                const feedback = document.getElementById(`finalFeedback_${scId}`);
+                const buttons = document.querySelectorAll(`#finalGroup_${scId} button`);
+
+                feedback.classList.add('show');
+                if (selectedOpt.correct) {
+                    if (!state.finalAnswers[scId]) {
+                        updateScore(10);
+                        state.finalAnswers[scId] = true;
+                    }
+                    feedback.className = "feedback-banner show feedback-success";
+                    feedback.innerHTML = `🎯 <strong>Correct!</strong> ${sc.explanation}`;
+                } else {
+                    updateScore(-5);
+                    feedback.className = "feedback-banner show feedback-danger";
+                    feedback.innerHTML = `❌ <strong>INCORRECT.</strong><br>💡 <strong>Correct Answer: ${correctOpt.label}</strong> — ${sc.explanation}`;
+                }
+
+                buttons.forEach(b => {
+                    b.disabled = true;
+                    if (b.innerText.trim() === correctOpt.label) {
+                        b.style.border = '2px solid var(--status-green)';
+                        b.style.background = 'rgba(16, 185, 129, 0.2)';
+                        b.style.color = '#6ee7b7';
+                    }
+                });
+
+                if (Object.keys(state.finalAnswers).length === finalScenarios.length) {
+                    document.getElementById('finalSubmitGroup').style.display = "block";
+                }
+            }
+
+            function calculateFinalResults() {
+                showView('viewFinalResults');
+                document.getElementById('finalScoreVal').innerText = state.score;
+
+                const starEl = document.getElementById('resultStars');
+                const titleEl = document.getElementById('resultFeedbackTitle');
+                const msgEl = document.getElementById('resultFeedbackMessage');
+
+                if (state.score >= 80) {
+                    starEl.innerText = "⭐⭐⭐⭐⭐";
+                    titleEl.innerText = "Excellent Security Team!";
+                    msgEl.innerText = "Outstanding performance! You successfully defended ABC College's digital portal!";
+                } else if (state.score >= 40) {
+                    starEl.innerText = "⭐⭐⭐⭐";
+                    titleEl.innerText = "Good Work!";
+                    msgEl.innerText = "Great job protecting the college portal! Review a few security concepts to aim higher.";
+                } else {
+                    starEl.innerText = "⭐⭐";
+                    titleEl.innerText = "Keep Practicing!";
+                    msgEl.innerText = "You completed the mission! Replay the missions to improve your security score.";
+                }
+            }
+
+            function restartEntireGame() {
+                state.score = 0;
+                state.currentMission = 0;
+                state.confidentialityOk = true;
+                state.integrityOk = true;
+                state.availabilityOk = true;
+                state.simulatorCompleted = new Array(9).fill(false);
+                state.finalAnswers = {};
+
+                document.getElementById('headerScoreDisplay').innerText = "0";
+                updateCiaStatusUI();
+                updateProgressBar(0, "Mission 0/6 — Getting Started");
+
+                document.getElementById('rahulMarkCell').innerHTML = `<span class="mark-highlight">87</span>`;
+                document.getElementById('m1ConceptBox').style.display = "none";
+                document.getElementById('m1Feedback').className = "feedback-banner";
+                document.querySelectorAll('#m1ActionButtons button').forEach(b => b.disabled = false);
+
+                document.getElementById('m2ConceptBox').style.display = "none";
+                document.getElementById('m2ReflectionBox').style.display = "none";
+                document.getElementById('m2Feedback').className = "feedback-banner";
+                document.getElementById('m2QuestionFeedback').className = "feedback-banner";
+                document.querySelectorAll('#m2ActionButtons button').forEach(b => b.disabled = false);
+                document.querySelectorAll('#m2QuestionButtons button').forEach(b => b.disabled = false);
+
+                document.getElementById('m3DiagnosisBox').style.display = "none";
+                document.getElementById('m3ConceptBox').style.display = "none";
+                document.getElementById('m3SimulateBtnGroup').style.display = "block";
+
+                document.getElementById('m4Step1').style.display = "block";
+                document.getElementById('m4Step2').style.display = "none";
+
+                document.getElementById('m6ConceptBox').style.display = "none";
+                document.getElementById('m6Feedback').className = "feedback-banner";
+                document.querySelectorAll('#m6Buttons button').forEach(b => b.disabled = false);
+
+                document.getElementById('simNextGroup').style.display = "none";
+                document.getElementById('finalSubmitGroup').style.display = "none";
+
+                showView('viewHero');
+            }
+
+            // Secure Delegated Event Listener Closure (Removes Inline onclick Handlers)
+            document.addEventListener('click', function (e) {
+                const target = e.target.closest('[data-action]');
+                if (!target) return;
+
+                const action = target.getAttribute('data-action');
+                const val = target.getAttribute('data-val');
+
+                if (action === 'start-mission') startMissionSequence();
+                else if (action === 'go-mission') goToMission(parseInt(val, 10));
+                else if (action === 'm1-choice') handleMission1Choice(val === 'true');
+                else if (action === 'm2-choice') handleMission2Choice(val === 'true');
+                else if (action === 'm2-question') handleMission2Question(val === 'true');
+                else if (action === 'm3-simulate') handleSimulateAttack();
+                else if (action === 'm3-question') {
+                    const q = parseInt(target.getAttribute('data-q'), 10);
+                    answerM3Question(q, val === 'true' ? true : (val === 'false' ? false : val));
+                }
+                else if (action === 'm3-restore') handleRestoreSystem();
+                else if (action === 'm4-login') handleM4Login();
+                else if (action === 'role-select') selectRole(val);
+                else if (action === 'm6-choice') handleMission6Choice(val === 'true');
+                else if (action === 'go-simulator') goToAttackSimulator();
+                else if (action === 'sim-answer') answerSimulator(parseInt(target.getAttribute('data-id'), 10), val);
+                else if (action === 'go-final') goToFinalChallenge();
+                else if (action === 'final-answer') answerFinalScenario(parseInt(target.getAttribute('data-id'), 10), parseInt(val, 10));
+                else if (action === 'final-results') calculateFinalResults();
+                else if (action === 'restart-game') restartEntireGame();
+            });
+
+        })();
+    </script>
+</body>
+
+</html>
